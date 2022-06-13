@@ -71,11 +71,18 @@ yRaquete += 10;
 }
 
 function draw() {
+
   background(0);
+
   mostraBolinha()
+
   movimentaBolinha()
+
   verificaColisaoBorda()
+
   mostraRaquete ()
+
   movimentaMinhaRaquete()
+
 }
 
