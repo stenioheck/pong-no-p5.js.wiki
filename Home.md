@@ -26,13 +26,23 @@ let raqueteComprimento = 10;
 
 let raqueteAltura = 90;
 
+//variaveis do oponente
+
+let xRaqueteOponente = 585;
+
+let yRaqueteOponente = 150;
+
+let velocidadeYOponente;
+
 function setup() {
+
   createCanvas(600, 400);
+
 }
 
-function mostraRaquete () {
+function mostraRaquete (x ,y) {
 
-  rect (xRaquete, yRaquete, raqueteComprimento, raqueteAltura)  
+  rect (x, y, raqueteComprimento, raqueteAltura)  
 
 }
 
@@ -70,6 +80,14 @@ yRaquete += 10;
 
 }
 
+function verificaColisaoRaquete (){
+
+  if (xBolinha - raio < xRaquete + raqueteComprimento && yBolinha - raio < yRaquete + raqueteAltura && yBolinha + raio > yRaquete)
+
+  velocidadeXBolinha *= -1
+
+}
+
 function draw() {
 
   background(0);
@@ -80,9 +98,14 @@ function draw() {
 
   verificaColisaoBorda()
 
-  mostraRaquete ()
+  mostraRaquete (xRaquete, yRaquete)
 
   movimentaMinhaRaquete()
 
-}
+  verificaColisaoRaquete()
 
+  mostraRaquete(xRaqueteOponente, yRaqueteOponente) 
+
+  movimentaRaqueteOponente ()
+
+}
